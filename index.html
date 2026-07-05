@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wobbly Text</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:'Inter',sans-serif;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+input{
+    width:300px;
+    padding:14px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    text-align:center;
+}
+
+#output{
+    margin-top:50px;
+    font-size:70px;
+    font-weight:700;
+    text-align:center;
+    animation:wobble 0.8s infinite ease-in-out;
+}
+
+@keyframes wobble{
+    0%{transform:rotate(-3deg) scale(1);}
+    25%{transform:rotate(3deg) scale(1.05);}
+    50%{transform:rotate(-2deg) scale(1);}
+    75%{transform:rotate(2deg) scale(1.05);}
+    100%{transform:rotate(-3deg) scale(1);}
+}
+</style>
+</head>
+<body>
+
+<input id="textInput" type="text" placeholder="Type something...">
+<div id="output"></div>
+
+<script>
+const input = document.getElementById("textInput");
+const output = document.getElementById("output");
+
+input.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        output.textContent = input.value;
+        input.value = "";
+    }
+});
+</script>
+
+</body>
+  </html>
